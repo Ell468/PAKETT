@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Night Sky with Secret Message</title>
+  <style>
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      overflow: hidden;
+      height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .moon {
+      position: absolute;
+      top: 60px;
+      left: 80px;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, #fefcd7, #e0c984);
+      border-radius: 50%;
+      box-shadow: 0 0 40px #fefcd7;
+      cursor: pointer;
+    }
+
+    .popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(255,255,255,0.95);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px #fff;
+      width: 300px;
+      text-align: center;
+      display: none;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    .popup h2 {
+      margin-top: 0;
+      color: #ff4d6d;
+    }
+
+    .popup p {
+      color: #333;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 20px;
+      cursor: pointer;
+      color: #aaa;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translate(-50%, -60%); }
+      to { opacity: 1; transform: translate(-50%, -50%); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Bulan -->
+<div class="moon" onclick="showMessage()"></div>
+
+<!-- Popup Pesan -->
+<div class="popup" id="secretMessage">
+  <div class="close-btn" onclick="closeMessage()">×</div>
+  <h2>💌 Pesan Rahasia</h2>
+  <p>Aku cuma mau bilang...  
+  <br><strong>kamuu cantikkkk, lucukkkk♡ Tapi btw mau peyukkk haha😂🌙</strong></p>
+</div>
+
+<script>
+  function showMessage() {
+    document.getElementById('secretMessage').style.display = 'block';
+  }
+
+  function closeMessage() {
+    document.getElementById('secretMessage').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
